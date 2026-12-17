@@ -4,7 +4,7 @@
 The terminal looks like navy ink on ivory paper. A copper edge marks the active window.
 Behind it, the rings of Horizon turn from gold to blue.
 
-[Install](#install) · [Colors](#colors) · [Wallpapers](#wallpapers) · [Login](#login-and-motion) · [Unlock](#unlock) · [Screensavers](#screensavers) · [About](#about) · [Download v1.0.0](https://github.com/priard/omarchy-spacedock-light-theme/releases/tag/v1.0.0)
+[Install](#install) · [Colors](#colors) · [Wallpapers](#wallpapers) · [Login](#login-and-motion) · [Unlock](#unlock) · [Screensavers](#screensavers) · [About](#about) · [Download v1.0.1](https://github.com/priard/omarchy-spacedock-light-theme/releases/tag/v1.0.1)
 
 ![Horizon on a 32:9 desktop with Neovim on the left, Foot on the right and the Spacedock plugin below.](docs/desktop.webp)
 
@@ -29,16 +29,16 @@ and [About logo](#about) are optional.
 <details>
 <summary>Install the release archive without changing the current desktop</summary>
 
-Download the [theme archive](https://github.com/priard/omarchy-spacedock-light-theme/releases/download/v1.0.0/spacedock-light-1.0.0.tar.gz)
-and [checksum](https://github.com/priard/omarchy-spacedock-light-theme/releases/download/v1.0.0/spacedock-light-1.0.0.tar.gz.sha256).
+Download the [theme archive](https://github.com/priard/omarchy-spacedock-light-theme/releases/download/v1.0.1/spacedock-light-1.0.1.tar.gz)
+and [checksum](https://github.com/priard/omarchy-spacedock-light-theme/releases/download/v1.0.1/spacedock-light-1.0.1.tar.gz.sha256).
 From the download directory, verify the archive and extract it into a new folder.
 
 ```sh
 dest="$HOME/.config/omarchy/themes/spacedock-light"
-sha256sum -c spacedock-light-1.0.0.tar.gz.sha256 &&
+sha256sum -c spacedock-light-1.0.1.tar.gz.sha256 &&
   mkdir -p "$HOME/.config/omarchy/themes" &&
   mkdir "$dest" &&
-  tar -xzf spacedock-light-1.0.0.tar.gz --strip-components=1 -C "$dest"
+  tar -xzf spacedock-light-1.0.1.tar.gz --strip-components=1 -C "$dest"
 ```
 
 When ready, select **Spacedock Light** in the picker or run `omarchy theme set spacedock-light`.
@@ -91,6 +91,19 @@ fill 32:9, 21:9, 16:9 and 16:10 displays with a center crop.
 Open [the gallery](docs/index.html) locally from a checkout to compare the
 crops. The alternate Liftoff editions leave space for an editor on the left.
 Try one from the repository root with `omarchy theme bg set "$PWD/editions/16x10/3-liftoff.webp"`.
+
+<details>
+<summary>See Liftoff at full resolution</summary>
+
+These two crops come straight from the finished wallpaper. Look for the
+support wires on the dishes, the two windows on the rocket and the small
+craters along the inner edge of the crescent.
+
+![Radio dishes, antenna lattice and control room windows on the left mesa.](docs/station-detail.png)
+
+![A slender orange rocket, a cratered crescent and two lattice towers above the launch station.](docs/launch-detail.png)
+
+</details>
 
 ## Login and motion
 

@@ -19,8 +19,17 @@ on the half-open interval [0, 16) so the loop never repeats its first frame.
 The [morning painting](liftoff-wide.png) follows the rocket and crescent
 from the night launch in Spacedock Dark. The [print script](paintings.sh)
 combines the enlarged frame with some of the original brush texture.
-It lightens the blue sky and adds a single layer of fine grain before
-encoding each crop separately. The rocket sits 60% of the way across
+It lightens the blue sky, then [the print pass](liftoff.cpp) fits two
+detail paintings to the panorama. The [launch](liftoff/launch-wide.png)
+contains the rocket windows, etched lunar surface, lattice towers and
+control room. The [tracking station](liftoff/tracking.png) covers the two
+radio dishes and their support frames.
+
+The print pass uses the same fixed grain pattern as Spacedock Dark, with
+a lighter touch in daylight. A single exposure change affects all three
+channels. It peaks in the midtones and falls away near the brightest
+exhaust and deepest shadows. All three sizes come from the same
+uncompressed print. The rocket sits 60% of the way across
 the panorama and around 72% across the two smaller prints.
 
 ## Rebuild the wallpapers
@@ -32,7 +41,7 @@ video targets use software encoders.
 
 For Liftoff, keep the [Real-ESRGAN executable and its models](https://github.com/xinntao/Real-ESRGAN/releases/tag/v0.2.5.0)
 together. Put `realesrgan-ncnn-vulkan` on PATH or set `REALESRGAN` to its
-full path. Set `GRAIN=0` to skip the added print grain.
+full path. The default is `GRAIN=0.65`. Set `GRAIN=0` to skip the added print grain.
 
 ```sh
 artwork/render.sh paintings
