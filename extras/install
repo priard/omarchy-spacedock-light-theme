@@ -1,0 +1,195 @@
+#!/usr/bin/env bash
+# Spacedock Light extras. Run explicitly, never sourced by the theme.
+set -euo pipefail
+umask 077
+assets=$(cd -- "$(dirname -- "$0")" && pwd)
+config=$HOME/.config/omarchy
+state=$HOME/.local/state/omarchy/spacedock-light
+hooks=$config/hooks/theme-set.d
+before=$hooks/00-spacedock-light-branding
+after=$hooks/spacedock-light-branding
+plugin=$config/plugins/io.github.sirjul1337.lock-explorer
+design=$config/lock-designs/Spacedock-Light-Horizon.qml
+clip=$config/lock-videos/spacedock-light-horizon.mp4
+id=my-spacedock-light-horizon
+
+usage() {
+  cat <<'HELP'
+Spacedock Light extras
+  ./install unlock               Add Spacedock Light Horizon to Lock Explorer
+  ./install screensaver [name]   Use orbital, liftoff, singularity or spacedock
+  ./install about                Use the planet logo in About
+  ./install all                  Install all three with Orbital
+  ./install preview <name>       Preview a screensaver without installing it
+  ./install preview unlock       Play the installed design in a lock preview
+  ./install status               List installed extras
+  ./install remove [component]   Remove unlock, screensaver, about or all
+
+The branding follows Spacedock Light. The lock design stays available in
+Lock Explorer until removed. Pick it there when you want to use it.
+HELP
+}
+fail() { echo "$*" >&2; exit 1; }
+
+effect() {
+  case "$1" in
+    orbital) echo orbittingvolley ;;
+    liftoff) echo fireworks ;;
+    singularity) echo blackhole ;;
+    spacedock) echo beams ;;
+    *) fail "Choose orbital, liftoff, singularity or spacedock." ;;
+  esac
+}
+
+# A record belongs to this user, outside the theme checkout. Never replace
+# a file installed by someone else, even if its name matches.
+check_owned() {
+  local path=$1 record=$2
+  [[ ! -L $path ]] || fail "Refusing to replace a symlink at $path"
+  if [[ -e $path ]]; then
+    [[ -f $path && -f $record ]] && cmp -s "$record" "$path" ||
+      fail "Keeping existing or edited file $path"
+  fi
+}
+publish() {
+  local src=$1 dest=$2 record=$3
+  mkdir -p "$(dirname "$dest")"
+  local tmp
+  tmp=$(mktemp "${dest%/*}/.${dest##*/}.XXXXXXXX")
+  cp "$src" "$tmp"
+  mv -T "$tmp" "$dest"
+  cp "$dest" "$record"
+}
+
+lock_ready() {
+  local component
+  for component in DesignBase UnlockClip PasswordField; do
+    [[ -f $plugin/designs/$component.qml ]] ||
+      fail "Install Lock Explorer with clip support first. See the Spacedock Light README."
+  done
+  [[ -e /usr/lib/qt6/qml/QtMultimedia/qmldir ]] ||
+    fail "Install qt6-multimedia and its FFmpeg backend first."
+  omarchy-shell lock design >/dev/null 2>&1 ||
+    fail "Enable Lock Explorer and run this again in your Omarchy session."
+}
+rescan() {
+  [[ $(omarchy-shell lock rescanDesigns) == ok ]] || fail "Could not rescan Lock Explorer."
+  for _ in {1..30}; do
+    if [[ $(omarchy-shell lock designs) == *"\"$id\""* ]]; then return; fi
+    sleep .1
+  done
+  fail "Files added. Reopen Lock Explorer to refresh the list."
+}
+
+action=${1:-help}
+choice=${2:-}
+(( $# <= 2 )) || fail "Too many arguments."
+case "$action" in
+  preview|screensaver|remove) ;;
+  *) [[ -z $choice ]] || fail "Unexpected argument $choice." ;;
+esac
+case "$action" in
+  help|-h|--help) usage; exit ;;
+  status)
+    [[ -f $state/design && -f $design && -f $clip ]] && echo "Unlock design installed" || echo "Unlock design not installed"
+    for item in about screensaver; do
+      if [[ -f $state/$item/selected ]]; then
+        echo "$item installed ($(cat "$state/$item/name"))"
+      else
+        echo "$item not installed"
+      fi
+    done
+    exit ;;
+  preview)
+    if [[ $choice == unlock ]]; then
+      lock_ready
+      [[ -f $state/design && -f $design && -f $clip ]] || fail "Run ./install unlock first."
+      check_owned "$design" "$state/design"
+      check_owned "$clip" "$state/clip"
+      [[ $(omarchy-shell lock previewDesign "$id") == ok ]] || fail "Design unavailable."
+      sleep 2
+      [[ $(omarchy-shell lock previewUnlock) == ok ]] || fail "Preview closed."
+      exit
+    fi
+    fx=$(effect "$choice")
+    exec omarchy-launch-screensaver --force --input "$assets/branding/$choice.txt" --effect "$fx" ;;
+  remove) target=${choice:-all} ;;
+  screensaver) target=$action; choice=${choice:-orbital}; effect "$choice" >/dev/null ;;
+  unlock|about|all) target=$action; choice=orbital ;;
+  *) usage >&2; exit 2 ;;
+esac
+case "$target" in unlock|about|screensaver|all) ;; *) fail "Unknown component." ;; esac
+
+wants() { [[ $target == all || $target == "$1" ]]; }
+mkdir -p "$state"
+exec 9>"$state/install.lock"
+flock 9
+if wants unlock && [[ $action != remove || -f $state/design || -f $state/clip ]]; then
+  check_owned "$design" "$state/design"
+  check_owned "$clip" "$state/clip"
+  if [[ $action == remove ]]; then
+    if [[ -d $plugin/designs ]]; then
+      current=$(omarchy-shell lock design) || fail "Could not check the current design."
+      [[ $current != "$id" ]] || fail "Select another design in Lock Explorer before removing this one."
+    fi
+  else
+    lock_ready
+    [[ -s $assets/lock/${clip##*/} && -s $assets/lock/${design##*/} ]] ||
+      fail "The unlock clip or design is missing from this installation."
+  fi
+fi
+if wants screensaver || wants about; then
+  check_owned "$before" "$state/before"
+  check_owned "$after" "$state/hook"
+  for item in about screensaver; do
+    wants "$item" || continue
+    dir=$state/$item
+    file=$config/branding/$item.txt
+    [[ ! -L $file && ( ! -e $file || -f $file ) ]] || fail "Keeping $file"
+    if [[ -f $dir/active ]] && ! cmp -s "$dir/active" "$file"; then
+      [[ ! -f $HOME/.local/state/omarchy/spacedock-dark/$item/active ]] ||
+        fail "Leave Spacedock Dark before resolving edits to $file. Your previous branding is in $dir."
+      fail "Keeping edits to $file. Save your changes and restore $dir/active there to continue."
+    fi
+  done
+fi
+
+if wants unlock; then
+  if [[ $action != remove ]]; then
+    publish "$assets/lock/${clip##*/}" "$clip" "$state/clip"
+    publish "$assets/lock/${design##*/}" "$design" "$state/design"
+    rescan
+    echo "Added Spacedock Light Horizon. To select it, run omarchy-shell lock setDesign $id"
+  elif [[ -f $state/design || -f $state/clip ]]; then
+    rm -f -- "$design" "$clip" "$state/design" "$state/clip"
+    omarchy-shell lock rescanDesigns >/dev/null 2>&1 || true
+    echo "Removed Spacedock Light Horizon."
+  fi
+fi
+if wants screensaver || wants about; then
+  if [[ $action != remove ]]; then
+    publish "$assets/branding-hook" "$before" "$state/before"
+    publish "$assets/branding-hook" "$after" "$state/hook"
+    chmod 700 "$before" "$after"
+  fi
+  for item in about screensaver; do
+    wants "$item" || continue
+    dir=$state/$item
+    if [[ $action == remove ]]; then
+      rm -f -- "$dir/selected" "$dir/name"
+    else
+      name=about
+      [[ $item == screensaver ]] && name=$choice
+      mkdir -p "$dir"
+      cp "$assets/branding/$name.txt" "$dir/selected"
+      echo "$name" > "$dir/name"
+    fi
+  done
+  if [[ -f $state/hook ]]; then
+    bash "$state/hook" "$target"
+    if [[ ! -f $state/about/selected && ! -f $state/screensaver/selected ]]; then
+      rm -f -- "$before" "$after" "$state/before" "$state/hook"
+    fi
+  fi
+  echo "Branding updated. Run ./install status to see selected extras."
+fi

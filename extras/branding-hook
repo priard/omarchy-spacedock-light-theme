@@ -1,0 +1,82 @@
+#!/usr/bin/env bash
+# An optional theme-set hook. All art and backups are local snapshots.
+set -euo pipefail
+umask 077
+root=$HOME/.local/state/omarchy
+state=$root/spacedock-light
+branding=$HOME/.config/omarchy/branding
+[[ -d $state ]] || exit 0
+# Omarchy runs theme-set.d in name order. Restore before spacedock-dark-branding
+# can take its snapshot, then apply only after it has restored its own files.
+# The installer already holds the same lock and runs a single pass directly.
+target=all
+if [[ $0 == "$state/hook" ]]; then
+  target=${1:-all}
+else
+  exec 9>"$state/install.lock"
+  flock 9
+fi
+replace() {
+  local tmp
+  tmp=$(mktemp "$2.XXXXXXXX")
+  cp -p "$1" "$tmp"
+  mv -T "$tmp" "$2"
+}
+
+# Read the committed name, even when two theme-set callbacks arrive out of order.
+theme=$(cat "$root/current/theme.name" 2>/dev/null || true)
+case "${0##*/}" in
+  00-spacedock-light-branding) [[ $theme != spacedock-light ]] || exit 0 ;;
+  spacedock-light-branding) [[ $theme == spacedock-light ]] || exit 0 ;;
+esac
+mkdir -p "$branding"
+
+status=0
+for name in about screensaver; do
+  [[ $target == all || $target == "$name" ]] || continue
+  dir=$state/$name
+  [[ -f $dir/selected || -f $dir/active ]] || continue
+  dest=$branding/$name.txt
+  if [[ -L $dest || ( -e $dest && ! -f $dest ) ]]; then
+    echo "Refusing to replace $dest" >&2
+    status=1
+    continue
+  fi
+  if [[ -f $dir/active ]]; then
+    if ! cmp -s "$dir/active" "$dest"; then
+      echo "Keeping your changes to $dest. Previous branding is in $dir." >&2
+      status=1
+      continue
+    fi
+    if [[ $theme != spacedock-light || ! -f $dir/selected ]]; then
+      if [[ -f $dir/original ]]; then
+        replace "$dir/original" "$dest"
+      else
+        rm -- "$dest"
+      fi
+      rm -- "$dir/active"
+      continue
+    fi
+  elif [[ $theme == spacedock-light && -f $dir/selected ]]; then
+    # Dark refuses to restore over edits. Never make its active artwork or
+    # an edited copy our backup, even during a delayed theme switch.
+    if [[ -f $root/spacedock-dark/$name/active ]]; then
+      echo "Leaving $dest alone while Spacedock Dark still owns it." >&2
+      status=1
+      continue
+    fi
+    if [[ -f $dest ]]; then
+      replace "$dest" "$dir/original"
+    else
+      rm -f -- "$dir/original"
+    fi
+  else
+    continue
+  fi
+
+  if ! cmp -s "$dir/selected" "$dir/active"; then
+    replace "$dir/selected" "$dest"
+    replace "$dir/selected" "$dir/active"
+  fi
+done
+exit "$status"

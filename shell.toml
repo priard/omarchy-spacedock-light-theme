@@ -1,0 +1,107 @@
+# Spacedock Light · Omarchy 4.6
+# Warm window edges, marine controls. Inherit system typography and spacing.
+[bar]
+background = "#f6efdf"
+background-alpha = 0.98
+text = "#061c30"
+active = "#a61f36"
+
+[hyprland]
+active-border = "rgba(c9421dff) rgba(ce7204ff) 45deg"
+active-border-foreground = "rgba(00626aff) rgba(005dc7ff) 45deg"
+
+[controls]
+hover-cursor-color = "#005dc7"
+hover-cursor-fill-alpha = 0.09
+hover-cursor-border = "#114f90"
+hover-cursor-border-alpha = 0.76
+focus-color = "#00626a"
+focus-fill-alpha = 0.11
+focus-border = "#00626a"
+focus-border-alpha = 0.92
+selected-color = "#00626a"
+selected-fill-alpha = 0.18
+selection-color = "#b0e9ed"
+selection-fill-alpha = 1.0
+
+[popups]
+background = "#fffaf0"
+background-alpha = 0.99
+text = "#142c41"
+border = "hyprland.active-border-foreground"
+border-alpha = 0.86
+
+[tooltip]
+background = "#f6efdf"
+background-alpha = 0.99
+text = "#061c30"
+border = "#114f90"
+border-alpha = 0.8
+
+[notifications]
+background = "#fffaf0"
+background-alpha = 0.99
+text = "#142c41"
+border = "hyprland.active-border"
+border-alpha = 1.0
+countdown = "#00626a"
+
+[launcher]
+background = "#fffaf0"
+background-alpha = 0.98
+text = "#142c41"
+border = "hyprland.active-border"
+border-alpha = 1.0
+scrim = "#061c30"
+scrim-alpha = 0.32
+selected-background = "#b0e9ed"
+selected-background-alpha = 1.0
+selected-text = "#061c30"
+selected-border = "#00626a"
+selected-border-alpha = 0.9
+
+[menu]
+background = "#fffaf0"
+background-alpha = 0.98
+text = "#142c41"
+border = "hyprland.active-border"
+border-alpha = 1.0
+scrim = "#061c30"
+scrim-alpha = 0.32
+selected-background = "#b0e9ed"
+selected-background-alpha = 1.0
+selected-text = "#061c30"
+selected-border = "#00626a"
+selected-border-alpha = 0.9
+
+[polkit]
+background = "#fffaf0"
+background-alpha = 1.0
+text = "#061c30"
+text-error = "#a61f36"
+border = "hyprland.active-border"
+border-error = "#a61f36"
+border-alpha = 1.0
+accent = "#9b3200"
+scrim = "#061c30"
+scrim-alpha = 0.46
+
+[lock]
+background = "#fffaf0"
+background-alpha = 0.97
+text = "#061c30"
+placeholder = "#2d4659"
+text-error = "#a61f36"
+border = "#4f6175"
+border-active = "hyprland.active-border"
+border-error = "#a61f36"
+border-alpha = 1.0
+selection = "#b0e9ed"
+selection-alpha = 1.0
+
+[image-picker]
+text = "#061c30"
+selected-border = "#9b3200"
+selected-border-alpha = 1.0
+unselected-border = "#46596c"
+unselected-border-alpha = 0.5

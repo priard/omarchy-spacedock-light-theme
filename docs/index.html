@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Spacedock Light for Omarchy · Gallery</title>
+  <style>
+    :root {
+      color-scheme: light;
+      color: #142c41;
+      background: #fffaf0;
+      font: 16px/1.5 Inter, system-ui, sans-serif;
+    }
+    * { box-sizing: border-box }
+    body { margin: 0 }
+    main { max-width: 1440px; margin: auto; padding: 0 clamp(12px, 3vw, 48px) 2em }
+    header, footer { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .75rem; padding: 1.25rem 0 }
+    h1 { margin: 0; font: 800 clamp(1.4rem, 3vw, 2rem)/1.2 'Inter Display', Inter, system-ui, sans-serif; letter-spacing: -.035em }
+    h1 span { color: #00626a }
+    h1::before {
+      content: ''; display: inline-block; vertical-align: .04em; transform: skew(-23deg);
+      width: 1.18em; height: .66em; margin: 0 .45em 0 .15em;
+      background: linear-gradient(90deg, #c9421d 24%, transparent 24% 38%, #f1772f 38% 62%, transparent 62% 76%, #ffb541 76%);
+    }
+    a { color: #00626a; text-underline-offset: .2em }
+    img, video { display: block; width: 100%; border-radius: 8px }
+    video, .motion img, .unlock img { max-width: 960px; margin: auto }
+    .about img { width: min(390px, 100%); margin: auto }
+    fieldset { display: flex; flex-wrap: wrap; gap: 5px; border: 0; margin: 14px 0; padding: 0; min-width: 0 }
+    label {
+      position: relative; flex: 1; text-align: center; padding: 9px 5px;
+      font-weight: 640; font-size: clamp(13px, 2.8vw, 15px); border-radius: 6px;
+      background: #f0eee6;
+    }
+    input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer }
+    label:hover { box-shadow: inset 0 0 0 1px #00626a }
+    label:has(input:checked) { color: #fffaf0; background: #a93805 }
+    label:has(input:focus-visible) { outline: 2px solid #005dc7; outline-offset: 2px }
+    figure, section { display: none; margin: 0 }
+    main:has(#desktop:checked) .desktop,
+    main:has(#editor:checked) .editor,
+    main:has(#palette:checked) .palette,
+    main:has(#picker:checked) .picker,
+    main:has(#motion:checked) .motion,
+    main:has(#drift:checked) .drift,
+    main:has(#unlock:checked) .unlock,
+    main:has(#screensavers:checked) .screensavers,
+    main:has(#about:checked) .about,
+    main:has(#wallpapers:checked) .wallpapers { display: block }
+    figcaption, p, footer { font-size: 14px; color: #46596c; margin: 12px 0 0 }
+    section fieldset { max-width: 420px; margin-inline: auto }
+    section label { font: 600 14px/1.5 monospace; padding: 6px }
+    section label:has(input:checked) { color: #061c30; background: #b0e9ed }
+    .frames { display: grid; gap: 10px; --ratio: 32 / 9 }
+    .frames img { object-fit: cover; aspect-ratio: var(--ratio) }
+    section:has(#wide:checked) .frames { --ratio: 21 / 9 }
+    section:has(#standard:checked) .frames { --ratio: 16 / 9 }
+    section:has(#tall:checked) .frames { --ratio: 16 / 10 }
+    @media (max-width: 940px) { main > fieldset label { flex: 1 1 18% } }
+    @media (max-width: 540px) { main > fieldset label { flex: 1 1 30% } }
+    @media (min-width: 800px) {
+      section:has(#standard:checked, #tall:checked) .frames { grid-template-columns: repeat(2, 1fr) }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Spacedock <span>Light</span></h1>
+      <a href="https://github.com/priard/omarchy-spacedock-light-theme#install">Install on Omarchy ↗</a>
+    </header>
+    <fieldset aria-label="Preview">
+      <label><input id="desktop" type="radio" name="view" checked>Desktop</label>
+      <label><input id="editor" type="radio" name="view">Syntax</label>
+      <label><input id="palette" type="radio" name="view">Palette</label>
+      <label><input id="picker" type="radio" name="view">Picker</label>
+      <label><input id="wallpapers" type="radio" name="view">Wallpapers</label>
+      <label><input id="motion" type="radio" name="view">Login</label>
+      <label><input id="drift" type="radio" name="view">Drift</label>
+      <label><input id="unlock" type="radio" name="view">Unlock</label>
+      <label><input id="screensavers" type="radio" name="view">Screensavers</label>
+      <label><input id="about" type="radio" name="view">About</label>
+    </fieldset>
+    <figure class="desktop">
+      <img src="desktop.webp" alt="Neovim and Foot flank the rings of Horizon, with the Spacedock plugin below.">
+      <figcaption>Horizon on a 32:9 desktop. A copper and gold border marks the focused window.</figcaption>
+    </figure>
+    <figure class="editor">
+      <img src="editor.webp" alt="Lua code in Neovim on the 16:9 edition of Liftoff.">
+      <figcaption>Neovim in Foot on Liftoff. Omarchy supplies the syntax colors through Aether.</figcaption>
+    </figure>
+    <figure class="palette">
+      <img src="palette.png" alt="Spacedock Light terminal colors, surfaces and accents.">
+      <figcaption>Navy on ivory for text, burnt orange for focus and pale turquoise for selections.</figcaption>
+    </figure>
+    <figure class="picker">
+      <img src="../preview.png" alt="Spacedock Light with a striped planet, color swatches and eight workspaces.">
+      <figcaption>Press Ctrl + Shift + Super + Space in Omarchy to find this cover in the theme picker.</figcaption>
+    </figure>
+    <figure class="motion">
+      <picture>
+        <source media="(prefers-reduced-motion: reduce)" srcset="../editions/16x9/1-horizon.webp">
+        <img src="arrival.webp" alt="Horizon pulls back from the planet into a still view of its rings.">
+      </picture>
+      <figcaption>The 4.5-second intro plays once after sign-in. <a href="../backgrounds/intros/1-horizon.mp4">Original 32:9 clip</a></figcaption>
+    </figure>
+    <figure class="drift">
+      <video src="drift.mp4" preload="metadata" playsinline muted controls loop aria-label="Drift, a silent 16-second orbit around the planet"></video>
+      <figcaption>Watch the inner moon and cloud bands move through one orbit. <a href="../backgrounds/4-drift.mp4">Original 32:9 loop</a></figcaption>
+    </figure>
+    <figure class="unlock">
+      <picture>
+        <source media="(prefers-reduced-motion: reduce)" srcset="unlock-wide.webp">
+        <img src="unlock.webp" alt="The lock screen pulls back from a sunlit planet into the Horizon wallpaper.">
+      </picture>
+      <figcaption>Spacedock Light Horizon holds the first frame while locked. The two-second animation plays after authentication with Lock Explorer. <a href="unlock-wide.webp">View the 32:9 lock screen</a></figcaption>
+    </figure>
+    <figure class="screensavers">
+      <img src="screensavers.png" alt="Four terminal drawings of a planet, a rocket, a black hole and the Spacedock wordmark.">
+      <figcaption>Orbital, Liftoff, Singularity and Spacedock in the Omarchy screensaver.</figcaption>
+    </figure>
+    <figure class="about">
+      <picture>
+        <source media="(prefers-reduced-motion: reduce)" srcset="about-still.png">
+        <img src="about.webp" alt="The planet, Omarchy lettering and Spacedock signature in About.">
+      </picture>
+      <figcaption>The About logo uses terminal characters and fits in 43 columns.</figcaption>
+    </figure>
+    <section class="wallpapers" aria-label="Compare wallpaper framing">
+      <fieldset aria-label="Screen aspect ratio">
+        <label><input id="panorama" name="ratio" type="radio" checked>32:9</label>
+        <label><input id="wide" name="ratio" type="radio">21:9</label>
+        <label><input id="standard" name="ratio" type="radio">16:9</label>
+        <label><input id="tall" name="ratio" type="radio">16:10</label>
+      </fieldset>
+      <div class="frames">
+        <img src="../backgrounds/1-horizon.webp" alt="The rings of Horizon against a blue and apricot sky.">
+        <img src="../backgrounds/3-liftoff.webp" alt="An orange rocket rising beneath the pale crescent moon.">
+      </div>
+      <p>Center crops of the two installed panoramas. The <a href="../editions/16x9/3-liftoff.webp">16:9</a> and <a href="../editions/16x10/3-liftoff.webp">16:10</a> editions of Liftoff give the rocket a little more room.</p>
+    </section>
+    <footer><span>Spacedock Light · 1.0.0</span><a href="https://github.com/priard/omarchy-spacedock-dark-theme">Explore Spacedock Dark ↗</a></footer>
+  </main>
+  <script>
+    document.querySelector('main > fieldset').addEventListener('change', () => document.querySelector('video').pause())
+  </script>
+</body>
+</html>
